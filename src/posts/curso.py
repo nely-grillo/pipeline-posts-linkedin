@@ -22,6 +22,14 @@ class Aula:
     tema: str
     conceitos: list[dict]
     ferramentas: list[str]
+    texto: str = ""  # extração inteira, para checar cópias
+
+
+def _textos(valor) -> list[str]:
+    if isinstance(valor, str):
+        return [valor]
+    itens = valor.values() if isinstance(valor, dict) else valor if isinstance(valor, list) else []
+    return [t for i in itens for t in _textos(i)]
 
 
 def carregar(raiz: Path) -> list[Aula]:
@@ -29,7 +37,8 @@ def carregar(raiz: Path) -> list[Aula]:
     for arq in sorted(raiz.glob("*/*.json")):
         e = json.loads(arq.read_text(encoding="utf-8"))["extracao"]
         aulas.append(Aula(arq.parent.name, int(arq.stem), e["tema_uma_linha"], e["conceitos"],
-                          [f["nome"] for f in e["ferramentas"]]))
+                          [f["nome"] for f in e["ferramentas"]],
+                          "\n".join(_textos(e))))
     if not aulas:
         raise SystemExit(f"Nenhuma extração encontrada em {raiz}. Rode `resumir` no Projeto 1.")
     return aulas

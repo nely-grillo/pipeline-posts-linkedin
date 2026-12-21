@@ -23,3 +23,17 @@ def github_usuario() -> str:
 def dir_extracoes() -> Path:
     tutor = Path(os.getenv("TUTOR_DIR", "").strip() or "../tutor-curso-ingenharia-ia")
     return (RAIZ / tutor).resolve() / "data" / "extracoes"
+
+
+MODELO_LLM = os.getenv("MODELO_LLM", "").strip() or "gemini-3.5-flash-lite"
+DIR_CACHE = RAIZ / "dados" / "cache"
+DIR_SAIDAS = RAIZ / "saidas"
+ARQ_ESTILO = RAIZ / "estilo.md"
+ARQ_EXPERIENCIAS = RAIZ / "experiencias.md"
+
+
+def gemini_api_key() -> str:
+    valor = os.getenv("GEMINI_API_KEY", "").strip()
+    if not valor:
+        raise SystemExit("Variável GEMINI_API_KEY não definida no .env (veja .env.example).")
+    return valor
