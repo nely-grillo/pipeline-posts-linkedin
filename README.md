@@ -30,7 +30,7 @@ O resultado fica em `saidas/<data>-<assunto>/` (`post.json` e `post.md`). `--ref
 ## Como funciona
 1. Lê os resumos gerados pelo [tutor do curso](https://github.com/nely-grillo/tutor-curso-ingenharia-ia), sem alterá-los.
 2. **Preparar (Gemini):** transforma o assunto em um problema do dia a dia e em termos de busca.
-3. Procura os termos nos arquivos versionados e commits dos repositórios públicos da conta.
+3. Procura os termos nos arquivos versionados e commits dos repositórios públicos listados em `repositorios_ia.txt` (só projetos de IA).
 4. **Confirmar (Gemini):** avalia cada trecho e descarta coincidências. Repositório e arquivo vêm do código, não do modelo.
 5. **Escrever (Gemini):** recebe só os passos 2 e 4; o resumo do curso não é enviado aqui.
 6. Valida sem IA: tamanho, convite, acentos, jargão, números sem origem e trechos iguais aos do resumo. Se houver problema, pede uma única correção.

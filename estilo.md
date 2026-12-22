@@ -11,7 +11,7 @@
 - Prefira construções sem marca de gênero para quem escreve.
 - O inglês é uma adaptação natural, não uma tradução palavra por palavra.
 - Apontamentos dizem o que dá para fazer: começam com um verbo no infinitivo e são práticos. Não são reclamações nem repetem o problema.
-- Exemplo: em primeira pessoa ("No meu projeto de..., eu..."). Se a fonte for "documento", diga que planejei ou documentei, não que está funcionando. Depois, cite 1 ou 2 situações fora da tecnologia em que a mesma ideia serve.
+- Exemplo: em primeira pessoa ("No meu projeto de..., eu..."). Se a fonte for "documento", diga que planejei ou documentei, não que está funcionando. Depois, cite 1 ou 2 situações comuns de uso de IA em que a mesma ideia serve.
 - A abertura, os apontamentos e o exemplo falam do mesmo problema.
 
 ## Exemplo de tom (não reaproveite o conteúdo)
@@ -21,6 +21,6 @@ Quando a cota gratuita de uma IA acaba no meio do trabalho, você perde tudo e c
 → Salvar o progresso aos poucos
 → Processar só o que mudou
 
-No meu projeto de estudos, se o processo parar no meio, ele continua de onde estava. Serve também para planilhas grandes, relatórios e qualquer tarefa demorada.
+No meu projeto de estudos, se o processo parar no meio, ele continua de onde estava. Serve também para resumir muitos documentos ou classificar uma lista grande de mensagens.
 
-Como você lida com isso nos seus projetos? Conta nos comentários e, se achar útil, compartilhe.
+Como você lida com isso quando usa IA? Conta nos comentários e, se achar útil, compartilhe.

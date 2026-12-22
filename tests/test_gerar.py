@@ -11,6 +11,7 @@ def test_fluxo_sem_rede(tmp_path, monkeypatch):
     _repo(repos, "a", {"x.py": "def f():\n    pass  # espera quando a cota acaba\n"})
     monkeypatch.setattr(config, "DIR_REPOS", repos)
     monkeypatch.setattr(config, "ARQ_EXPERIENCIAS", tmp_path / "nao-existe.md")
+    monkeypatch.setattr(config, "repos_ia", lambda: {"a"})
     pedidos = {}
     texto = TextoIdioma(abertura="palavra " * 60, apontamentos=["é", "b"], exemplo="",
                         fechamento="comente comment compartilhe share", legenda="l",

@@ -37,7 +37,7 @@ def _buscar(args) -> None:
     print(f"Assunto: {assunto}\nConceitos: {', '.join(c['nome'] for c in conceitos) or '-'}")
     termos = curso.termos(nomes + (args.termos.split(",") if args.termos else []))
     print("Termos:", ", ".join(termos), "\n")
-    resultados = repositorios.buscar(config.DIR_REPOS, termos)
+    resultados = repositorios.buscar(config.DIR_REPOS, termos, config.repos_ia())
     if not resultados:
         print("Nenhum repositório menciona esses termos.")
     for r in resultados:
@@ -78,6 +78,8 @@ def main() -> None:
     if args.comando == "atualizar":
         prontos = repositorios.atualizar(config.github_usuario(), config.DIR_REPOS)
         print(f"{len(prontos)} repositórios prontos: {', '.join(prontos)}")
+        fora = sorted(set(prontos) - config.repos_ia())
+        print(f"Fora da lista de projetos de IA ({config.ARQ_REPOS_IA.name}): {', '.join(fora) or 'nenhum'}")
         return
     por_aula = args.modulo is not None and args.aula is not None
     if bool(args.topico) == por_aula or (args.modulo is None) != (args.aula is None):

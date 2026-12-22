@@ -124,15 +124,17 @@ def _linhas(pasta: Path):
         yield f"commit {h}", 0, assunto
 
 
-def buscar(raiz: Path, termos: list[str], por_termo: int = 5) -> list[Resultado]:
+def buscar(raiz: Path, termos: list[str], permitidos: set[str], por_termo: int = 5) -> list[Resultado]:
     """Repositórios com evidências, do mais ao menos relacionado.
+
+    Só entram os públicos que estão em `permitidos` (projetos de IA).
 
     Termos raros pesam mais: se todos os repositórios têm a palavra, ela diz pouco.
     """
     padroes = {t: _padrao(t) for t in termos if palavras(t)}
     resultados = []
     publicos = json.loads((raiz / LISTA).read_text(encoding="utf-8"))
-    pastas = [raiz / n for n in sorted(publicos) if (raiz / n / ".git").exists()]
+    pastas = [raiz / n for n in sorted(permitidos & set(publicos)) if (raiz / n / ".git").exists()]
     for pasta in pastas:
         res, contagem = Resultado(pasta.name), dict.fromkeys(padroes, 0)
         for arquivo, n, linha in _linhas(pasta):

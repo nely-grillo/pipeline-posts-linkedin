@@ -1,0 +1,5 @@
+# Projetos de IA que podem servir de exemplo nos posts, um por linha.
+# Repositórios públicos fora desta lista nunca são citados.
+tutor-curso-ingenharia-ia
+pipeline-posts-linkedin
+job-searcher-agent

@@ -19,8 +19,11 @@ from posts.texto import normalizar
 
 MAX_REPOS, MAX_EVIDENCIAS, CONTEXTO = 4, 14, 12
 
-SISTEMA_PREPARAR = """Você liga assuntos técnicos a problemas do dia a dia de pessoas e equipes.
+SISTEMA_PREPARAR = """Você liga assuntos técnicos a problemas do dia a dia de pessoas e equipes que usam ou
+criam ferramentas de inteligência artificial.
 Regras:
+- O problema, o outro lado e as aplicações precisam envolver o uso de IA (assistentes, automações, buscas,
+  resumos). Segurança, cadastros ou sites sem IA estão fora do escopo.
 - Use suas próprias palavras. Não copie frases nem exemplos do material.
 - Fale do problema prático que o assunto resolve, não da tecnologia.
 - Os termos de busca devem cobrir os dois lados do assunto, sinônimos e efeitos práticos, nos dois idiomas.
@@ -48,6 +51,7 @@ Regras:
   qualquer pessoa (ex.: "Esperar um pouco antes de tentar de novo"). Nada de objetivos vagos como "manter a estabilidade".
 - Fale em respeitar ou lidar com limites e regras de serviços, nunca em burlar ou contornar.
 - Escreva para quem não é da área. Português correto, com todos os acentos.
+- O post, inclusive a pergunta final, precisa tratar do uso ou da criação de ferramentas de IA, em palavras simples.
 - Só afirme que a pessoa fez o que está em "exemplos". Não invente resultados, números, sentimentos ou histórias.
 - Sem exemplos, mostre uma aplicação possível e não diga que a pessoa fez algo.
 - Não mencione curso, aula ou material de estudo.
@@ -128,7 +132,7 @@ def gerar(entrada: dict, assunto: str, material: str, nomes: list[str], fonte_cu
           nota: str | None = None, refazer: bool = False) -> Post:
     prep = gemini.gerar_json(f"Assunto: {assunto}\n\nMaterial:\n{material}", SISTEMA_PREPARAR, Preparacao)
     termos = curso.termos(nomes + prep.termos_busca)
-    candidatos, trechos = coletar(repositorios.buscar(config.DIR_REPOS, termos), ler_relatos(nota))
+    candidatos, trechos = coletar(repositorios.buscar(config.DIR_REPOS, termos, config.repos_ia()), ler_relatos(nota))
     exemplos = _confirmar(prep, candidatos, trechos)
 
     # Com exemplo, o problema da aula fica de fora: ele costuma ser o do outro lado e confunde o texto.

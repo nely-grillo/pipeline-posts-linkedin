@@ -28,8 +28,14 @@ def dir_extracoes() -> Path:
 MODELO_LLM = os.getenv("MODELO_LLM", "").strip() or "gemini-3.5-flash-lite"
 DIR_CACHE = RAIZ / "dados" / "cache"
 DIR_SAIDAS = RAIZ / "saidas"
+ARQ_REPOS_IA = RAIZ / "repositorios_ia.txt"
 ARQ_ESTILO = RAIZ / "estilo.md"
 ARQ_EXPERIENCIAS = RAIZ / "experiencias.md"
+
+
+def repos_ia() -> set[str]:
+    linhas = (l.strip() for l in ARQ_REPOS_IA.read_text(encoding="utf-8").splitlines())
+    return {l for l in linhas if l and not l.startswith("#")}
 
 
 def gemini_api_key() -> str:
